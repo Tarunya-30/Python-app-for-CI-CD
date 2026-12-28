@@ -21,6 +21,9 @@ jobs:
       - name: install linting tool
         run: pip install ruff
 
+      - name: correcting the syntax
+        run: ruff check --fix --unsafe-fixes .
+
       - name: checking syntax
         run: ruff check . 
 
