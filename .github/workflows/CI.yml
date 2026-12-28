@@ -4,9 +4,6 @@ on:
   push:
     branches:
       - master
-  pull_request:
-    branches:
-      - master
 
 jobs:
   lint:
@@ -14,18 +11,18 @@ jobs:
 
     steps:
       - name: cloning the code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: setup the python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
-          python-version: "3.13"
+          python-version: '3.13'
 
       - name: install linting tool
         run: pip install ruff
 
       - name: checking syntax
-        run: ruff check --output-format=github .
+        run: ruff check . 
 
   build-and-push:
     runs-on: ubuntu-latest
