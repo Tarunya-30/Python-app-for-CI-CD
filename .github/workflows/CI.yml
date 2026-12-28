@@ -45,7 +45,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: .
-          push: false
+          push: true
           tags: ${{ vars.DOCKER_HUB_USER_NAME }}/python-app:latest
 
 
