@@ -39,8 +39,9 @@ def projects():
         try:
             d = get(f"https://api.github.com/repos/{full}", True)
             rows.append(f"| [**{d['name']}**]({d['html_url']}) | {pitch} | {fmt(d['stargazers_count'])} | {fmt(d['forks_count'])} |")
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError, TypeError) as e:
-    print("skip", full, e)
+         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError, TypeError) as e:
+            print("skip", full, e)
+
 
     if len(rows) == 2: raise RuntimeError("no repos fetched")
     return "\n".join(rows)
@@ -86,22 +87,13 @@ def apply_subs(text, subs):
 
 def replace(text, name, body):
     pat = re.compile(rf"(<!--START_SECTION:{name}-->)(.*?)(<!--END_SECTION:{name}-->)", re.S)
-    if not pat.search(text): raise SystemExit(f"marker {name} missing")
-    return pat.sub(lambda m: f"{m.group(1)}\n{body}\n{m.group(3)}", text)
+   except (urllib.error.URLError, TimeoutError, ET.ParseError, KeyError, TypeError, ValueError) as e:
+        print(f"youtube subs failed, keeping old value: {e}")
 
-if __name__ == "__main__":
-    t = README.read_text()
-    try:
-        subs = yt_subs()
-        STATS.write_text(json.dumps({"youtube": subs + "+"}))
-        t = apply_subs(t, subs)
-        print("YouTube subscribers:", subs)
-    except (urllib.error.URLError, TimeoutError, ET.ParseError, KeyError, TypeError, ValueError) as e:
-    print(f"youtube subs failed, keeping old value: {e}")
-
-      for name, fn in [("projects", projects), ("videos", videos), ("numbers", numbers)]:
+    for name, fn in [("projects", projects), ("videos", videos), ("numbers", numbers)]:
         try:
             t = replace(t, name, fn())
+
         except SystemExit:
             raise
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ET.ParseError, RuntimeError, OSError, KeyError, TypeError, ValueError) as e:
