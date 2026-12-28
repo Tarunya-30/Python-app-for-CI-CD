@@ -1,7 +1,9 @@
 name: ci-python
 
 on:
-  workflow_dispatch: 
+  push: 
+    branches: 
+      master
 
 jobs:
 
