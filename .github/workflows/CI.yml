@@ -24,6 +24,17 @@ jobs:
 
         - name: checking syntax
           run: ruff check --fix . 
+
+  build and push:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: cloning the code
+        uses: actions/checkout@v7
+      - name: check docker version
+        run: docker --version
+        
+    
           
 
   
