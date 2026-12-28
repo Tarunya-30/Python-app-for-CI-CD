@@ -21,7 +21,7 @@ try:
     YT = json.loads((pathlib.Path(__file__).resolve().parent.parent / "stats.json").read_text())["youtube"]
 except (OSError, json.JSONDecodeError, KeyError, TypeError):
     YT = "201K+"
-
+STATS = [(YT, "YouTube"), ("350K", "Community"), ("15K+", "Taught Live"), ("2,500+", "Placed")]
 
 def build(name, t):
     tag = ""
