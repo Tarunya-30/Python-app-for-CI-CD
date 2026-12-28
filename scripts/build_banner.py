@@ -17,9 +17,11 @@ TAGLINES = [
     "DevOps · Cloud · Platform Engineering · AI",
     "Teaching DevOps live, in Hindi &amp; English",
 ]
-try: YT = json.loads((pathlib.Path(__file__).resolve().parent.parent / "stats.json").read_text())["youtube"]
-except Exception: YT = "201K+"
-STATS = [(YT, "YouTube"), ("350K", "Community"), ("15K+", "Taught Live"), ("2,500+", "Placed")]
+try:
+    YT = json.loads((pathlib.Path(__file__).resolve().parent.parent / "stats.json").read_text())["youtube"]
+except (OSError, json.JSONDecodeError, KeyError, TypeError):
+    YT = "201K+"
+
 
 def build(name, t):
     tag = ""
