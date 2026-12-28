@@ -31,25 +31,23 @@ jobs:
     steps:
       - name: cloning the code
         uses: actions/checkout@v7
-
         
       - name: login to docker hub
-        uses: docker/login-actions@v4
+        uses: docker/login-action@v4
         with:
           username: ${{ vars.DOCKER_HUB_USER_NAME }}
           password: ${{ secrets.DOCKER_HUB_PASS }}
-
         
-      - name: check docker versio
+      - name: check docker version
         run: docker --version
           
       - name: create image
-        uses: docker/build-push-actions@v7
+        uses: docker/build-push-action@v7
         with:
+          context: .
           push: false
           tags: ${{ vars.DOCKER_HUB_USER_NAME }}/python-app:latest
-    
-        
+
 
   
   
