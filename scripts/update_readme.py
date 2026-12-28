@@ -99,12 +99,11 @@ if __name__ == "__main__":
     except (urllib.error.URLError, TimeoutError, ET.ParseError, KeyError, TypeError, ValueError) as e:
     print(f"youtube subs failed, keeping old value: {e}")
 
-    for name, fn in [("projects", projects), ("videos", videos), ("numbers", numbers)]:
-        try: t = replace(t, name, fn())
+      for name, fn in [("projects", projects), ("videos", videos), ("numbers", numbers)]:
+        try:
+            t = replace(t, name, fn())
         except SystemExit:
-    raise
-except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ET.ParseError, RuntimeError, OSError, KeyError, TypeError, ValueError) as e:
-    print(f"{name} failed, keeping old block: {e}")
-
+            raise
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ET.ParseError, RuntimeError, OSError, KeyError, TypeError, ValueError) as e:
+            print(f"{name} failed, keeping old block: {e}")
     README.write_text(t)
-    print("README updated")
