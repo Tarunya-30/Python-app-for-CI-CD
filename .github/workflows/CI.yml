@@ -25,7 +25,7 @@ jobs:
         - name: checking syntax
           run: ruff check --fix . 
 
-  build and push:
+  build-and-push:
     runs-on: ubuntu-latest
 
     steps:
