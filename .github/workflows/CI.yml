@@ -1,0 +1,30 @@
+name: ci-python
+
+on:
+  push: 
+    branches: 
+      - master
+
+jobs:
+
+  lint:
+    runs-on: ubuntu-latest 
+    
+    steps:
+        - name: cloning the code 
+          uses: actions/checkout@v7
+
+        - name: setup the python
+          uses: actions/setup-python@v7
+          with:
+            python-version: 3.15
+
+        - name: install linting tool
+          run: pip install ruff
+
+        - name: checking syntax
+          run: ruff check .
+          
+
+  
+  build:
