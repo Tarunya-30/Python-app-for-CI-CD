@@ -23,7 +23,7 @@ jobs:
           run: pip install ruff
 
         - name: checking syntax
-          run: ruff check --fix --unsafe-fixes .
+          run: ruff check --fix . 
           
 
   
