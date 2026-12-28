@@ -31,9 +31,13 @@ jobs:
     steps:
       - name: cloning the code
         uses: actions/checkout@v7
-      - name: check docker version
+      - name: check docker versio
         run: docker --version
-        
+      - name: create image
+        uses: docker/build-push-actions@v7
+        with:
+          push: false
+          tag: tarunya30/python-app:latest
     
           
 
