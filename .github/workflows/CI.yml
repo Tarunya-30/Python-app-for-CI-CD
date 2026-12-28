@@ -28,6 +28,7 @@ jobs:
         run: ruff check . 
 
   build-and-push:
+    needs: lint
     runs-on: ubuntu-latest
 
     steps:
